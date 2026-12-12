@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A visual, searchable guide to the Compex ERPNext workflow from RFQ to payment, returns and troubleshooting.">
+  <title>Compex ERPNext Workflow · Visual Guide</title>
+  <style>
+    :root{--ink:#122033;--muted:#617084;--paper:#f7fafc;--card:#fff;--line:#dce5ed;--teal:#0f766e;--teal-2:#d9f4ef;--blue:#2f5bea;--blue-2:#e7edff;--amber:#b45309;--amber-2:#fff1d6;--rose:#be3653;--rose-2:#ffe5eb;--green:#227348;--green-2:#e4f7eb;--shadow:0 16px 40px rgba(21,46,71,.10);--radius:18px}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;line-height:1.55}button,input,select{font:inherit}button{cursor:pointer}.wrap{max-width:1480px;margin:0 auto;padding:0 28px}.topbar{position:sticky;top:0;z-index:50;background:rgba(247,250,252,.92);backdrop-filter:blur(16px);border-bottom:1px solid rgba(220,229,237,.9)}.topbar-inner{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:-.02em}.mark{width:36px;height:36px;border-radius:12px;background:linear-gradient(135deg,var(--teal),var(--blue));display:grid;place-items:center;color:#fff;font-weight:900;box-shadow:0 8px 18px rgba(47,91,234,.25)}.top-actions{display:flex;align-items:center;gap:10px}.btn{border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:12px;padding:10px 14px;font-weight:750;transition:.2s ease;box-shadow:0 5px 14px rgba(21,46,71,.05)}.btn:hover{transform:translateY(-1px);border-color:#afc1d0}.btn.primary{background:var(--ink);border-color:var(--ink);color:#fff}.btn.ghost{background:transparent;box-shadow:none}.hero{padding:70px 0 40px;background:radial-gradient(circle at 75% 12%,rgba(47,91,234,.14),transparent 35%),radial-gradient(circle at 8% 20%,rgba(15,118,110,.13),transparent 30%),var(--paper)}.eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:12px;font-weight:850;color:var(--teal);margin:0 0 10px}.hero-grid{display:grid;grid-template-columns:1.25fr .75fr;gap:34px;align-items:end}.hero h1{font-size:clamp(42px,5.4vw,78px);line-height:.98;letter-spacing:-.065em;max-width:850px;margin:0 0 24px}.hero p{font-size:20px;color:var(--muted);max-width:780px;margin:0}.hero-note{background:var(--ink);color:#fff;padding:24px;border-radius:22px;box-shadow:var(--shadow)}.hero-note strong{display:block;font-size:18px;margin-bottom:10px}.hero-note p{font-size:15px;color:#d9e4ef;margin:0}.hero-note .mini{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:22px}.mini div{border-top:1px solid rgba(255,255,255,.2);padding-top:10px}.mini b{font-size:24px;display:block}.mini span{font-size:12px;color:#b8c7d6}.layout{display:grid;grid-template-columns:240px 1fr;gap:28px;padding-top:24px}.side{position:sticky;top:96px;height:calc(100vh - 120px);align-self:start;padding:16px 0}.side h3{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin:0 0 10px}.side a{display:block;color:var(--muted);text-decoration:none;padding:9px 10px;border-radius:9px;font-size:14px;font-weight:650}.side a:hover,.side a.active{background:var(--teal-2);color:var(--teal)}.side .source{margin-top:24px;border-top:1px solid var(--line);padding-top:15px;font-size:12px;color:var(--muted)}main{min-width:0}.section{padding:36px 0;border-bottom:1px solid var(--line)}.section:first-child{padding-top:10px}.section h2{font-size:clamp(28px,3vw,42px);line-height:1.05;letter-spacing:-.04em;margin:0 0 12px}.section-intro{color:var(--muted);max-width:850px;margin:0 0 24px}.section-kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:850;color:var(--blue);margin-bottom:8px}.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow)}.overview-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.overview-card{padding:20px;min-height:160px}.overview-card .num{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;font-weight:900;background:var(--blue-2);color:var(--blue);margin-bottom:14px}.overview-card h3{margin:0 0 6px;font-size:18px}.overview-card p{margin:0;color:var(--muted);font-size:14px}.flow-wrap{overflow:auto;padding:22px}.flow{display:grid;grid-template-columns:repeat(11,minmax(132px,1fr));gap:9px;min-width:1160px;align-items:center}.flow-node{position:relative;background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 12px;min-height:120px;box-shadow:0 7px 18px rgba(21,46,71,.06)}.flow-node:not(:last-child):after{content:"";position:absolute;right:-12px;top:50%;width:14px;height:2px;background:#9bb2c1}.flow-node:not(:last-child):before{content:"";position:absolute;right:-13px;top:calc(50% - 4px);border-left:5px solid #9bb2c1;border-top:4px solid transparent;border-bottom:4px solid transparent}.flow-node .step-no{font-size:12px;font-weight:900;color:var(--blue)}.flow-node h4{font-size:15px;line-height:1.15;margin:8px 0 7px}.flow-node p{font-size:12px;line-height:1.35;color:var(--muted);margin:0}.flow-node.stage-a{border-top:4px solid var(--blue)}.flow-node.stage-b{border-top:4px solid var(--teal)}.flow-node.stage-c{border-top:4px solid var(--amber)}.legend{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px;color:var(--muted);font-size:13px}.legend span{display:inline-flex;gap:7px;align-items:center}.dot{width:10px;height:10px;border-radius:99px;display:inline-block}.dot.blue{background:var(--blue)}.dot.teal{background:var(--teal)}.dot.amber{background:var(--amber)}.search-row{display:flex;gap:12px;flex-wrap:wrap;margin:22px 0}.search{flex:1;min-width:260px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;color:var(--ink);outline:none}.search:focus{border-color:var(--blue);box-shadow:0 0 0 4px var(--blue-2)}.select{border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 38px 12px 14px;color:var(--ink);outline:none}.step-list{display:grid;gap:14px}.step-card{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 8px 24px rgba(21,46,71,.06)}.step-head{display:grid;grid-template-columns:66px 1fr auto;gap:14px;align-items:start;padding:20px}.step-index{width:46px;height:46px;border-radius:15px;background:var(--ink);color:#fff;display:grid;place-items:center;font-weight:900;font-size:18px}.step-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:5px}.chip{display:inline-flex;align-items:center;padding:4px 9px;border-radius:99px;font-size:11px;font-weight:850;letter-spacing:.02em}.chip.role{background:var(--teal-2);color:var(--teal)}.chip.stage{background:var(--blue-2);color:var(--blue)}.chip.auto{background:var(--amber-2);color:var(--amber)}.step-head h3{margin:0;font-size:21px;letter-spacing:-.02em}.step-head p{margin:4px 0 0;color:var(--muted);font-size:14px}.toggle{border:1px solid var(--line);background:#fff;border-radius:10px;padding:8px 10px;color:var(--muted);font-weight:800}.step-body{border-top:1px solid var(--line);padding:18px 20px 22px 100px;display:none}.step-card.open .step-body{display:block}.step-card.open .toggle{background:var(--ink);color:#fff;border-color:var(--ink)}.step-body ul{margin:0;padding-left:20px;display:grid;gap:8px}.step-body li{padding-left:3px}.step-body li::marker{color:var(--teal)}.callout{border-left:4px solid var(--teal);background:var(--teal-2);padding:12px 14px;border-radius:10px;margin-top:16px;color:#14564f;font-size:14px}.role-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.role-card{padding:18px}.role-card h3{margin:0 0 8px;font-size:18px}.role-card p{margin:0;color:var(--muted);font-size:14px}.table-wrap{overflow:auto}.data-table{width:100%;border-collapse:collapse;min-width:680px}.data-table th,.data-table td{text-align:left;vertical-align:top;padding:14px 16px;border-bottom:1px solid var(--line);font-size:14px}.data-table th{background:#edf3f7;color:#42566a;font-size:12px;text-transform:uppercase;letter-spacing:.08em}.data-table tr:last-child td{border-bottom:0}.data-table td:first-child{font-weight:800;color:var(--ink)}.status-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.status-card{padding:16px;border:1px solid var(--line);border-radius:15px;background:#fff}.status-code{font-size:18px;font-weight:900;color:var(--blue);letter-spacing:.03em}.status-card p{margin:6px 0 0;color:var(--muted);font-size:13px}.status-card.exception{background:var(--rose-2);border-color:#ffc2cf}.status-card.exception .status-code{color:var(--rose)}.status-card.manual{background:var(--amber-2);border-color:#f5d494}.status-card.manual .status-code{color:var(--amber)}.rules{display:grid;gap:10px}.rule-group{border:1px solid var(--line);border-radius:16px;background:#fff;overflow:hidden}.rule-group summary{cursor:pointer;list-style:none;padding:16px 18px;font-weight:850;display:flex;justify-content:space-between;align-items:center}.rule-group summary::-webkit-details-marker{display:none}.rule-group summary:after{content:"+";font-size:22px;font-weight:500;color:var(--muted)}.rule-group[open] summary:after{content:"–"}.rule-group ul{margin:0;padding:0 22px 18px 38px;color:var(--muted);display:grid;gap:8px}.issue-filter{margin-bottom:14px}.issues td:first-child{width:36%}.coverage{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.coverage span{padding:12px 14px;border-radius:12px;background:var(--green-2);color:var(--green);font-size:13px;font-weight:800}.footer{padding:36px 0 70px;color:var(--muted);font-size:13px}.footer strong{color:var(--ink)}.hidden{display:none!important}.backtop{position:fixed;right:24px;bottom:24px;opacity:0;pointer-events:none;transition:.2s}.backtop.show{opacity:1;pointer-events:auto}@media(max-width:1050px){.layout{grid-template-columns:1fr}.side{display:none}.hero-grid{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(3,1fr)}}@media(max-width:720px){.wrap{padding:0 16px}.topbar-inner{height:auto;padding:12px 0;align-items:flex-start}.top-actions .btn.ghost{display:none}.hero{padding-top:42px}.hero h1{font-size:46px}.hero p{font-size:17px}.overview-grid,.role-grid{grid-template-columns:1fr}.status-grid{grid-template-columns:repeat(2,1fr)}.coverage{grid-template-columns:1fr 1fr}.step-head{grid-template-columns:52px 1fr}.step-head .toggle{grid-column:2;justify-self:start}.step-body{padding:16px 18px 20px}.data-table{min-width:600px}}
+    @media print{.topbar,.side,.top-actions,.search-row,.toggle,.backtop{display:none!important}.wrap{max-width:none;padding:0}.layout{display:block}.hero{padding:30px 0}.section{break-inside:avoid}.step-body{display:block}.panel,.step-card{box-shadow:none}.flow-wrap{overflow:visible}.flow{min-width:0;grid-template-columns:repeat(4,1fr)}.flow-node:after,.flow-node:before{display:none}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand"><span class="mark">C</span><span>Compex ERPNext Workflow</span></div>
+      <div class="top-actions"><button class="btn ghost" id="expandAll">Expand all steps</button><button class="btn primary" id="printBtn">Print / Save PDF</button></div>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Functional guide · Dec 7, 2026 · @Ami</p>
+        <h1>From customer RFQ to paid, closed DPASL row.</h1>
+        <p>One visual map for the Compex Workbench: who acts, where they click, what status appears, and what to do when the normal path changes.</p>
+      </div>
+      <aside class="hero-note">
+        <strong>How to use this guide</strong>
+        <p>Start with the flow map. Open a step for its exact actions. Use the status, rules, and issues sections when a row is stuck or an action is refused.</p>
+        <div class="mini"><div><b>11</b><span>workflow steps</span></div><div><b>5</b><span>role groups</span></div><div><b>14</b><span>DPASL statuses</span></div></div>
+      </aside>
+    </div>
+  </section>
+
+  <div class="wrap layout">
+    <nav class="side" aria-label="Guide sections">
+      <h3>Navigate</h3>
+      <a href="#overview">Start here</a><a href="#flow">Flow at a glance</a><a href="#steps">Step by step</a><a href="#roles">Roles</a><a href="#masters">Before you start</a><a href="#statuses">DPASL statuses</a><a href="#rules">System rules</a><a href="#exceptions">Returns and changes</a><a href="#issues">Common issues</a><a href="#coverage">Coverage check</a>
+      <div class="source">Source: Compex Workflow – Functional Guide<br>Prepared as a visual companion; source wording is preserved in the step and reference sections.</div>
+    </nav>
+
+    <main>
+      <section class="section" id="overview">
+        <div class="section-kicker">Start here</div><h2>The whole chain in three stages</h2>
+        <p class="section-intro">Every customer RFQ runs one chain: quote it in the Compex Workbench, then follow each ordered line on its DPASL row until it is delivered and paid.</p>
+        <div class="overview-grid">
+          <article class="panel overview-card"><div class="num">01</div><h3>Quote the opportunity</h3><p>Get the enquiry in, price every line, mark lines Submitted or NOBID, print the quotation, and raise the Sales Order.</p></article>
+          <article class="panel overview-card"><div class="num">02</div><h3>Fulfil the order</h3><p>Sales Order submission creates DPASL rows. Purchase, transit, receipt, import paperwork, and vendor billing move the supply side forward.</p></article>
+          <article class="panel overview-card"><div class="num">03</div><h3>Deliver and close</h3><p>Create the Sales Invoice as delivery, record customer receipt, and set CLOSED only when payment is complete including GST.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="flow">
+        <div class="section-kicker">Flow at a glance</div><h2>One line, one visible journey</h2>
+        <p class="section-intro">The middle row runs right to left in the source guide’s description: the order desk picks up where the Sales Order is raised. Each box is explained below.</p>
+        <div class="panel flow-wrap"><div class="flow">
+          <div class="flow-node stage-a"><span class="step-no">01 · INTAKE</span><h4>Enquiry</h4><p>RFQ starts as Draft.</p></div>
+          <div class="flow-node stage-a"><span class="step-no">02 · SOURCE</span><h4>Price lines</h4><p>Rates, suppliers, margin.</p></div>
+          <div class="flow-node stage-a"><span class="step-no">03 · SOURCE</span><h4>Submitted</h4><p>All lines Submitted or NOBID.</p></div>
+          <div class="flow-node stage-a"><span class="step-no">04 · QUOTE</span><h4>Quotation</h4><p>Ready tab, PDF, customer.</p></div>
+          <div class="flow-node stage-a"><span class="step-no">05 · ORDER</span><h4>Sales Order</h4><p>CSSO-<em>SO No</em>.</p></div>
+          <div class="flow-node stage-b"><span class="step-no">06 · AUTO</span><h4>DPASL row</h4><p>CSPN##### · NP.</p></div>
+          <div class="flow-node stage-b"><span class="step-no">07 · BUY</span><h4>Purchase Order</h4><p>POL or POS.</p></div>
+          <div class="flow-node stage-b"><span class="step-no">08 · RECEIVE</span><h4>Stock</h4><p>CSPR, import docs, CSPPI.</p></div>
+          <div class="flow-node stage-c"><span class="step-no">09 · DELIVER</span><h4>Sales Invoice</h4><p>Delivery and invoice.</p></div>
+          <div class="flow-node stage-c"><span class="step-no">10 · CLOSE</span><h4>Payment</h4><p>Basic plus GST.</p></div>
+          <div class="flow-node stage-c"><span class="step-no">11 · DONE</span><h4>CLOSED</h4><p>Paid in full.</p></div>
+        </div><div class="legend"><span><i class="dot blue"></i> RFQ and order desk</span><span><i class="dot teal"></i> Supplier and stock</span><span><i class="dot amber"></i> Customer delivery and payment</span></div></div>
+      </section>
+
+      <section class="section" id="steps">
+        <div class="section-kicker">Step by step</div><h2>Open the action card you need</h2>
+        <p class="section-intro">Search by a screen, role, document, or status. The cards below include the source guide’s click-paths, validations, naming rules, and calculated fields.</p>
+        <div class="search-row"><input id="stepSearch" class="search" type="search" placeholder="Search steps, tabs, documents, statuses…" aria-label="Search workflow steps"><select id="roleFilter" class="select" aria-label="Filter by role"><option value="all">All roles</option><option>Compex Sales</option><option>Compex Sourcing</option><option>Compex Purchase</option><option>Compex Account</option><option>Automatic</option></select></div>
+        <div class="step-list" id="stepList">
+          <article class="step-card open" data-role="Compex Sales" data-search="enquiry rfq list add new import excel pdf ai capture draft customer due date company rfq lines">
+            <div class="step-head"><div class="step-index">1</div><div><div class="step-meta"><span class="chip role">Compex Sales</span><span class="chip stage">Intake</span></div><h3>Get the enquiry in</h3><p>Workbench → RFQ List tab. New enquiry starts as Draft.</p></div><button class="toggle">Collapse</button></div>
+            <div class="step-body"><ul><li><strong>+ Add New:</strong> fill Customer, Enquiry No (customer RFQ number), RFQ Date, Due Date, and Company. Add parts with <strong>+ Add line</strong> on RFQ Lines.</li><li><strong>Import Excel / PDF:</strong> download Sample Excel for the columns. One bad row rejects the whole file and the error table names the row. A duplicate Enquiry No for the same customer is rejected.</li><li><strong>PDF:</strong> AI reads the file into an Enquiry Capture, which can take up to a minute. Check the lines, then press <strong>Create Enquiry</strong>.</li></ul><div class="callout">Desk sidebar entry point: <strong>Compex Workbench</strong>. Its tabs are RFQ Lines, RFQ List, Ready, Email Log, L1 Price, Sales Order, Sales Order Tracker, and DPASL.</div></div>
+          </article>
+          <article class="step-card" data-role="Compex Sourcing" data-search="price lines sourcing rfq lines working fetch rates mouser digikey element14 suppliers email log save reply offered part make moq base price currency lead time gm unit price pv sv l1 last buy item nobid negotiation bulk edit">
+            <div class="step-head"><div class="step-index">2</div><div><div class="step-meta"><span class="chip role">Compex Sourcing</span><span class="chip stage">Source</span></div><h3>Price the lines</h3><p>Workbench → RFQ Lines tab, Working view. Changes save automatically; Save now forces it.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li><strong>Fetch rates:</strong> select lines. Mouser, DigiKey, and element14 fill offered part, make, stock, cost, and lead time.</li><li><strong>Send RFQ to suppliers:</strong> More → Send RFQ to suppliers. Pick vendors from the RVL; send now, at a set time, or hold USA vendors until their working hours. Replies appear on Email Log; Save reply puts cost on the line.</li><li><strong>Type an offer:</strong> Offered Part No, Make, MOQ, Supplier, Base Price, Other Currency, and Lead Time.</li><li>Enter GM %. Unit Price, PV, SV, and GM are calculated. A line with cost and price is Working. Check L1 (lowest price ever seen) and Last Buy before settling price.</li><li><strong>Items:</strong> lines with no Item use More → Create items, or pick an existing Item.</li><li><strong>Not quoting:</strong> More → Mark NOBID. An unpriced line past its due date turns Nobid automatically.</li><li><strong>Discussion:</strong> More → Mark as Negotiation. End negotiation when done.</li><li><strong>Bulk edit:</strong> More → Bulk edit applies one GM %, lead time, or supplier value to all selected lines.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Compex Sourcing" data-search="submitted ready nobid enquiry ready tab">
+            <div class="step-head"><div class="step-index">3</div><div><div class="step-meta"><span class="chip role">Compex Sourcing</span><span class="chip stage">Source</span></div><h3>Mark the lines Submitted</h3><p>Select priced lines → More → Mark as Submitted.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>When every line is <strong>Submitted</strong> or <strong>Nobid</strong>, the enquiry becomes <strong>Ready</strong> and moves to the Ready tab.</li><li>Submitted lines must retain their rate and Item. If a rate or Item is lost, or the line enters Negotiation, it drops back and must be marked Submitted again.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Compex Sales" data-search="quote customer ready print quotation erpnext pdf submitted quoted">
+            <div class="step-head"><div class="step-index">4</div><div><div class="step-meta"><span class="chip role">Compex Sales</span><span class="chip stage">Quote</span></div><h3>Quote the customer</h3><p>Ready tab → Print Quotation.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>Print Quotation creates an ERPNext Quotation and a PDF in the Compex layout, named <strong>&lt;Quotation No&gt; &lt;Customer&gt;</strong>.</li><li>Printing again refreshes the same draft.</li><li>Send the PDF to the customer, then tick <strong>Submitted</strong> on the Ready tab, or submit the Quotation. The enquiry becomes <strong>Quoted</strong>.</li></ul><div class="callout">Print is refused until every line is Submitted or NOBID and every Submitted line has an Item.</div></div>
+          </article>
+          <article class="step-card" data-role="Compex Sales" data-search="sales order quotation cssO so no order number ordered">
+            <div class="step-head"><div class="step-index">5</div><div><div class="step-meta"><span class="chip role">Compex Sales</span><span class="chip stage">Order</span></div><h3>Raise the Sales Order</h3><p>From the Quotation: Create → Sales Order, or use the Sales Order tab.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>Type the <strong>SO No</strong> (your order number): at most 7 letters, digits, hyphens, or slashes. It names the order <strong>CSSO-&lt;SO No&gt;</strong> and cannot change after saving.</li><li>Submit. Enquiry lines now carry the Sales Order and show in the <strong>Ordered</strong> view.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Automatic" data-search="dpasl row automatic cspn np sales order submitted">
+            <div class="step-head"><div class="step-index">6</div><div><div class="step-meta"><span class="chip role">Automatic</span><span class="chip auto">System event</span></div><h3>DPASL row appears</h3><p>Sales Order submission creates one row per order line.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>Each row is named <strong>CSPN#####</strong> and starts with status <strong>NP</strong>.</li><li>From here onward, work from the <strong>DPASL</strong> tab in the Compex Workbench.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Compex Purchase" data-search="purchase supplier dpasl create po pending qty order qty supplier po no cspo pol pos tracking transit">
+            <div class="step-head"><div class="step-index">7</div><div><div class="step-meta"><span class="chip role">Compex Purchase</span><span class="chip stage">Buy</span></div><h3>Order from the supplier</h3><p>DPASL tab → select rows → Create PO.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>The dialog shows pending quantity: <strong>Qty minus PO Qty</strong>. Change Order Qty or Supplier if needed.</li><li>Enter <strong>PO No</strong>. It names the order <strong>CSPO-&lt;PO No&gt;</strong>; repeated numbers get <strong>-1</strong>, then <strong>-2</strong>.</li><li>Submit the PO. Row becomes <strong>POL</strong> for a local supplier or <strong>POS</strong> for an overseas supplier.</li><li>When the supplier ships, type <strong>V Tracking No</strong>. Row becomes <strong>TRANSIT</strong>.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Compex Purchase" data-search="receive goods purchase receipt cspr import bill entry hsn duty landed cost voucher purchase invoice csppi">
+            <div class="step-head"><div class="step-index">8</div><div><div class="step-meta"><span class="chip role">Compex Purchase</span><span class="chip stage">Receive</span></div><h3>Receive the goods</h3><p>Complete receipt, import paperwork, and vendor bill.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>Make the Purchase Receipt <strong>CSPR-&lt;PO No&gt;</strong>. Full quantity received moves the row to <strong>STOCK</strong>.</li><li><strong>Imports:</strong> make the Bill of Entry. Customs duty comes from the HSN code. Its Landed Cost Voucher button adds clearing charges.</li><li>Book the vendor bill as a Purchase Invoice <strong>CSPPI-&lt;PO No&gt;</strong>.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Compex Account" data-search="deliver invoice sales invoice create si update stock delivery note shipped delivered awb tracking cust delivery date">
+            <div class="step-head"><div class="step-index">9</div><div><div class="step-meta"><span class="chip role">Compex Account</span><span class="chip stage">Deliver</span></div><h3>Deliver and invoice</h3><p>DPASL tab → select rows → Create SI.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>Create one draft Sales Invoice per Sales Order with <strong>Update Stock</strong> ticked.</li><li><strong>Never make a Delivery Note:</strong> the invoice is the delivery.</li><li>Submit the invoice, named <strong>26-27/&lt;SO No&gt;</strong>, then <strong>-1</strong>, <strong>-2</strong> for repeats. Full quantity delivered moves the row to <strong>DELIVERED</strong>.</li><li>Key <strong>Cust AWB (Tracking)</strong> and <strong>Cust Delivery Date</strong>. Set <strong>SHIPPED</strong> by hand with Set Status when dispatch is tracked.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Compex Account" data-search="collect payment close basic received gst received gst pending payment difference closed">
+            <div class="step-head"><div class="step-index">10</div><div><div class="step-meta"><span class="chip role">Compex Account</span><span class="chip stage">Close</span></div><h3>Collect payment and close</h3><p>Record Basic Received and GST Received with dates.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li>Key <strong>Basic Received</strong> and <strong>GST Received</strong>, each with its date.</li><li><strong>GST Pending</strong> and <strong>Payment Difference</strong> are calculated.</li><li>When the customer has paid in full, GST included: select the row → Set Status → <strong>CLOSED</strong>.</li></ul></div>
+          </article>
+          <article class="step-card" data-role="Compex Account" data-search="returns changes rejected return credit note sales invoice return update stock cspn r1 return inventory inv stock ledger amend sales order">
+            <div class="step-head"><div class="step-index">11</div><div><div class="step-meta"><span class="chip role">Compex Account</span><span class="chip stage">Exceptions</span></div><h3>Returns and changes</h3><p>Keep the main chain auditable when quantities or goods change.</p></div><button class="toggle">Expand</button></div>
+            <div class="step-body"><ul><li><strong>Customer rejects goods:</strong> open the DPASL row → Create Return. This opens a credit note, a Sales Invoice return with Update Stock, for that line. Saving adds <strong>CSPN…-R1</strong> as <strong>REJECTED</strong>; submitting makes it <strong>RETURN</strong>.</li><li><strong>Quantity changes after submission:</strong> cancel and amend the Sales Order. DPASL rows move to the amended order and keep what was typed on them.</li><li><strong>Supplier sends more than ordered:</strong> if PO qty is above SO qty, a row <strong>&lt;CSPN&gt;-INV</strong> appears as <strong>INVENTORY</strong>.</li><li><strong>Check stock:</strong> Stock Ledger icon on a DPASL row opens the ledger for that item and warehouse.</li></ul></div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" id="roles">
+        <div class="section-kicker">Ownership</div><h2>Who does what</h2><p class="section-intro">Give each user the Compex role for the steps they own. Standard ERPNext rights are also required for Sales Order, Purchase Receipt, Purchase Invoice, and Bill of Entry.</p>
+        <div class="role-grid">
+          <article class="panel role-card"><h3>Compex Sales</h3><p>Create or import enquiries, print the quotation, and raise the Sales Order. Sees and edits only their own enquiries. Cost columns are hidden.</p></article>
+          <article class="panel role-card"><h3>Compex Sourcing</h3><p>Price lines: fetch rates, send RFQs to suppliers, record replies, and mark lines Submitted, NOBID, or Negotiation.</p></article>
+          <article class="panel role-card"><h3>Compex Purchase</h3><p>Create and submit Purchase Orders from DPASL, key vendor tracking, receive goods, and complete import/vendor documents.</p></article>
+          <article class="panel role-card"><h3>Compex Account</h3><p>Create and submit Sales Invoices from DPASL and key payments received, Basic and GST. Payment columns are restricted to this role.</p></article>
+          <article class="panel role-card"><h3>Compex Manager, Tender Manager</h3><p>See and change everything, including hidden cost columns.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="masters">
+        <div class="section-kicker">Before you start</div><h2>Set these masters once</h2><p class="section-intro">The workbench reads these masters on every enquiry and order. Missing setup usually appears later as a missing Item, wrong supplier routing, wrong currency, or incomplete import calculation.</p>
+        <div class="panel table-wrap"><table class="data-table"><thead><tr><th>Master</th><th>What to fill</th><th>Why it matters</th></tr></thead><tbody>
+          <tr><td>Company</td><td>Country and default currency</td><td>Supplier from another country makes PO status POS instead of POL.</td></tr>
+          <tr><td>Customer</td><td>Customer Id, a short name such as ATPL</td><td>Grid and import file name the customer by it.</td></tr>
+          <tr><td>Contact</td><td>Linked to its customer or supplier</td><td>Customer Contact appears on the enquiry; supplier contact gets the portal login used to answer RFQs.</td></tr>
+          <tr><td>Supplier</td><td>Country, GST Category, Right Vendor List with make and email rows</td><td>RVL decides who gets the RFQ email; GST Category Overseas means import, POS.</td></tr>
+          <tr><td>Manufacturer (Make)</td><td>Use Assign to Suppliers on the make</td><td>Ties the make to suppliers on its RVL.</td></tr>
+          <tr><td>Item, Item Group, GST HSN Code</td><td>HSN code with customs duty %</td><td>Every quoted line needs an Item; duty on a Bill of Entry comes from the HSN.</td></tr>
+          <tr><td>Lead Time</td><td>The 1 to 100 week list</td><td>Lead Time column is picked from it, never typed.</td></tr>
+          <tr><td>Compex Settings</td><td>Unit Price Divisor; auto-create item defaults; Mouser, DigiKey and element14 credentials; RFQ Email Template; USA send time; Proforma Invoice print format; AI Reading key</td><td>Controls pricing, rate lookup, RFQ emails, and PDF enquiry reading.</td></tr>
+          <tr><td>Currency Exchange</td><td>Current rates</td><td>Converts supplier cost to INR.</td></tr>
+          <tr><td>Document Naming Settings</td><td>DPASL counter, CSPN series, at go-live</td><td>New rows continue from the last legacy number.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="section" id="statuses">
+        <div class="section-kicker">DPASL control centre</div><h2>Status is the audit trail</h2><p class="section-intro">Status moves forward only. It steps back only when a document is cancelled. A nightly job re-checks every open row. Draft documents show in red in the DPASL links; submit them for the status to move.</p>
+        <div class="status-grid">
+          <article class="status-card"><div class="status-code">NP</div><p>Sales Order submitted; row created.</p></article>
+          <article class="status-card"><div class="status-code">POL / POS</div><p>Purchase Order submitted: local / overseas supplier.</p></article>
+          <article class="status-card"><div class="status-code">TRANSIT</div><p>V Tracking No typed on the row.</p></article>
+          <article class="status-card"><div class="status-code">STOCK</div><p>Purchase Receipt for full quantity submitted.</p></article>
+          <article class="status-card manual"><div class="status-code">SHIPPED</div><p>Set by hand with Set Status.</p></article>
+          <article class="status-card"><div class="status-code">DELIVERED</div><p>Sales Invoice with Update Stock for full quantity submitted.</p></article>
+          <article class="status-card manual"><div class="status-code">CLOSED</div><p>Set by hand once fully paid, GST included.</p></article>
+          <article class="status-card manual"><div class="status-code">HOLD / CANCEL / LOST</div><p>Set by hand; remains until changed by hand.</p></article>
+          <article class="status-card exception"><div class="status-code">REJECTED / RETURN</div><p>Return credit note saved / submitted; row is -R1.</p></article>
+          <article class="status-card exception"><div class="status-code">INVENTORY</div><p>PO quantity above SO quantity; row is -INV.</p></article>
+        </div>
+      </section>
+
+      <section class="section" id="rules">
+        <div class="section-kicker">Rules the system enforces</div><h2>When the system says “not yet”</h2><p class="section-intro">These are the constraints that explain most blocked actions and unexpected status changes.</p>
+        <div class="rules">
+          <details class="rule-group" open><summary>Enquiry and quotation</summary><ul><li>Print Quotation is refused until every line is Submitted or NOBID, and every Submitted line has an Item.</li><li>A Submitted line that loses its rate or Item, or enters Negotiation, drops back. Mark it Submitted again; the enquiry leaves Ready until then.</li><li>NOBID beats every other line status. Typing NOBID in Offered Part No does the same as Mark NOBID.</li><li>A nightly job marks unpriced lines past their due date as Nobid.</li><li>Compex Sales sees and edits only their own enquiries.</li></ul></details>
+          <details class="rule-group"><summary>Orders and DPASL</summary><ul><li>SO No is required on every new Sales Order and PO No on every new Purchase Order. Neither can change after saving.</li><li>DPASL Qty always equals the Sales Order line qty. Update Items cannot change it; cancel and amend the Sales Order instead.</li><li>Create PO skips rows in CANCEL, LOST, REJECTED, RETURN, SHIPPED, DELIVERED, or CLOSED.</li><li>Cost columns are hidden from Compex Sales. Payment columns can be changed only by Compex Account.</li><li>Draft documents show in red in DPASL links; submit them for the status to move.</li><li>Status moves forward only, except that cancellation can step it back. Nightly job re-checks every open row.</li></ul></details>
+        </div>
+      </section>
+
+      <section class="section" id="exceptions">
+        <div class="section-kicker">Exception paths</div><h2>Keep changes traceable</h2>
+        <div class="overview-grid"><article class="panel overview-card"><div class="num">R</div><h3>Customer rejects goods</h3><p>DPASL row → Create Return → credit note with Update Stock. Save adds CSPN…-R1 as REJECTED; submit makes it RETURN.</p></article><article class="panel overview-card"><div class="num">Q</div><h3>Quantity changes</h3><p>Cancel and amend the Sales Order. Do not use Update Items. DPASL rows move to the amended order and retain typed values.</p></article><article class="panel overview-card"><div class="num">I</div><h3>Extra supplier quantity</h3><p>PO qty above SO qty creates &lt;CSPN&gt;-INV as INVENTORY. Use Stock Ledger icon to check the item and warehouse.</p></article></div>
+      </section>
+
+      <section class="section" id="issues">
+        <div class="section-kicker">Troubleshooting</div><h2>Common issues and fixes</h2><p class="section-intro">Search the exact message or symptom, then apply the prescribed fix.</p>
+        <input id="issueSearch" class="search issue-filter" type="search" placeholder="Search an error, symptom, or fix…" aria-label="Search common issues">
+        <div class="panel table-wrap"><table class="data-table issues"><thead><tr><th>You see</th><th>Do this</th></tr></thead><tbody id="issueRows">
+          <tr><td>“Not ready to quote: N line(s) are not submitted”</td><td>Mark those lines Submitted or NOBID, then print again.</td></tr>
+          <tr><td>“Not ready to quote: N line(s) have no item”</td><td>Select the lines → More → Create items, or pick an Item in the Item column.</td></tr>
+          <tr><td>Enquiry vanished from the Ready tab</td><td>A line changed, such as rate, Item, or Negotiation. Find it in RFQ Lines and mark it Submitted again.</td></tr>
+          <tr><td>Import file rejected</td><td>Fix the row named in the error table and import again. Duplicate Enquiry No for the same customer is always rejected.</td></tr>
+          <tr><td>“SO No missing” or “PO No missing”</td><td>Type the number in the SO No / PO No field or dialog before saving.</td></tr>
+          <tr><td>Customer changed quantity after the order</td><td>Cancel and amend the Sales Order; do not use Update Items.</td></tr>
+          <tr><td>DPASL row stuck before DELIVERED</td><td>Check Sales Invoice is submitted, Update Stock is ticked, and it covers the full quantity.</td></tr>
+          <tr><td>DPASL row stuck before STOCK</td><td>Check Purchase Receipt is submitted for the full quantity.</td></tr>
+          <tr><td>Cost or payment columns not visible or locked</td><td>Your role does not include them; ask a Compex Manager.</td></tr>
+          <tr><td>Workbench looks out of date after an update</td><td>Reload with Ctrl+Shift+R.</td></tr>
+        </tbody></table></div>
+      </section>
+
+      <section class="section" id="coverage">
+        <div class="section-kicker">Coverage check</div><h2>Everything from the source guide is represented</h2>
+        <div class="coverage"><span>Purpose and workbench tabs</span><span>Roles and permissions</span><span>Master-data setup</span><span>RFQ intake and AI PDF capture</span><span>Supplier sourcing and pricing</span><span>Submitted, Ready, Quoted states</span><span>Sales Order naming rules</span><span>DPASL creation and naming</span><span>PO, tracking, receipt, imports</span><span>Sales Invoice as delivery</span><span>Payments and GST</span><span>Returns and quantity amendments</span><span>Status dictionary</span><span>Enforcement rules and issue fixes</span></div>
+      </section>
+      <div class="footer"><strong>Compex ERPNext Workflow Visual Guide</strong><br>Visual companion to “Compex Workflow – Functional Guide” (Dec 7, 2026). Open this file in a browser. Use Print / Save PDF for a static handout.</div>
+    </main>
+  </div>
+  <button class="btn primary backtop" id="backtop">Back to top</button>
+  <script>
+    const cards=[...document.querySelectorAll('.step-card')];
+    const expandBtn=document.getElementById('expandAll');
+    let expanded=true;
+    function setCard(card,open){card.classList.toggle('open',open);const b=card.querySelector('.toggle');b.textContent=open?'Collapse':'Expand'}
+    cards.forEach(card=>card.querySelector('.toggle').addEventListener('click',()=>setCard(card,!card.classList.contains('open'))));
+    expandBtn.addEventListener('click',()=>{expanded=!expanded;cards.filter(c=>!c.classList.contains('hidden')).forEach(c=>setCard(c,expanded));expandBtn.textContent=expanded?'Collapse all steps':'Expand all steps'});
+    function filterSteps(){const q=document.getElementById('stepSearch').value.toLowerCase().trim();const terms=q.split(/\s+/).filter(Boolean);const role=document.getElementById('roleFilter').value;cards.forEach(c=>{const hay=(c.dataset.search+' '+c.textContent).toLowerCase();const okQ=!terms.length||terms.every(term=>hay.includes(term));const okRole=role==='all'||c.dataset.role===role;c.classList.toggle('hidden',!(okQ&&okRole))})}
+    document.getElementById('stepSearch').addEventListener('input',filterSteps);document.getElementById('roleFilter').addEventListener('change',filterSteps);
+    const issueRows=[...document.querySelectorAll('#issueRows tr')];
+    document.getElementById('issueSearch').addEventListener('input',e=>{const terms=e.target.value.toLowerCase().trim().split(/\s+/).filter(Boolean);issueRows.forEach(r=>{const hay=r.textContent.toLowerCase();const ok=!terms.length||terms.every(term=>hay.includes(term));r.classList.toggle('hidden',!ok)})});
+    document.getElementById('printBtn').addEventListener('click',()=>window.print());
+    const back=document.getElementById('backtop');window.addEventListener('scroll',()=>back.classList.toggle('show',window.scrollY>700));back.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
+    const links=[...document.querySelectorAll('.side a')], sections=links.map(a=>document.querySelector(a.getAttribute('href')));const observer=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){links.forEach(a=>a.classList.toggle('active',a.getAttribute('href')==='#'+e.target.id))}}),{rootMargin:'-20% 0px -65%'});sections.forEach(s=>s&&observer.observe(s));
+  </script>
+</body>
+</html>
