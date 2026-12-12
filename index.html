@@ -203,14 +203,18 @@
     </main>
   </div>
   <button class="btn primary backtop" id="backtop">Back to top</button>
+  <style>
+    @media(max-width:1050px){.side{display:block;position:static;height:auto;padding:12px 0;white-space:nowrap;overflow-x:auto}.side h3,.side .source{display:none}.side a{display:inline-block}}
+    @media(max-width:720px){.search-row .search,.search-row .select{width:100%;min-width:0}.issue-filter{max-width:100%;box-sizing:border-box}}
+  </style>
   <script>
     const cards=[...document.querySelectorAll('.step-card')];
     const expandBtn=document.getElementById('expandAll');
-    let expanded=true;
-    function setCard(card,open){card.classList.toggle('open',open);const b=card.querySelector('.toggle');b.textContent=open?'Collapse':'Expand'}
-    cards.forEach(card=>card.querySelector('.toggle').addEventListener('click',()=>setCard(card,!card.classList.contains('open'))));
-    expandBtn.addEventListener('click',()=>{expanded=!expanded;cards.filter(c=>!c.classList.contains('hidden')).forEach(c=>setCard(c,expanded));expandBtn.textContent=expanded?'Collapse all steps':'Expand all steps'});
-    function filterSteps(){const q=document.getElementById('stepSearch').value.toLowerCase().trim();const terms=q.split(/\s+/).filter(Boolean);const role=document.getElementById('roleFilter').value;cards.forEach(c=>{const hay=(c.dataset.search+' '+c.textContent).toLowerCase();const okQ=!terms.length||terms.every(term=>hay.includes(term));const okRole=role==='all'||c.dataset.role===role;c.classList.toggle('hidden',!(okQ&&okRole))})}
+    function syncExpand(){const visible=cards.filter(c=>!c.classList.contains('hidden'));const allOpen=visible.length>0&&visible.every(c=>c.classList.contains('open'));expandBtn.textContent=allOpen?'Collapse all steps':'Expand all steps';expandBtn.disabled=visible.length===0}
+    function setCard(card,open){card.classList.toggle('open',open);const b=card.querySelector('.toggle');b.textContent=open?'Collapse':'Expand';b.setAttribute('aria-expanded',String(open))}
+    cards.forEach(card=>{setCard(card,card.classList.contains('open'));card.querySelector('.toggle').addEventListener('click',()=>{setCard(card,!card.classList.contains('open'));syncExpand()})});
+    expandBtn.addEventListener('click',()=>{const visible=cards.filter(c=>!c.classList.contains('hidden'));const open=!visible.every(c=>c.classList.contains('open'));visible.forEach(c=>setCard(c,open));syncExpand()});
+    function filterSteps(){const q=document.getElementById('stepSearch').value.toLowerCase().trim();const terms=q.split(/\s+/).filter(Boolean);const role=document.getElementById('roleFilter').value;cards.forEach(c=>{const hay=(c.dataset.search+' '+c.textContent).toLowerCase();const okQ=!terms.length||terms.every(term=>hay.includes(term));const okRole=role==='all'||c.dataset.role===role;c.classList.toggle('hidden',!(okQ&&okRole))});syncExpand()}
     document.getElementById('stepSearch').addEventListener('input',filterSteps);document.getElementById('roleFilter').addEventListener('change',filterSteps);
     const issueRows=[...document.querySelectorAll('#issueRows tr')];
     document.getElementById('issueSearch').addEventListener('input',e=>{const terms=e.target.value.toLowerCase().trim().split(/\s+/).filter(Boolean);issueRows.forEach(r=>{const hay=r.textContent.toLowerCase();const ok=!terms.length||terms.every(term=>hay.includes(term));r.classList.toggle('hidden',!ok)})});
